@@ -45,7 +45,7 @@ enum AppConfig2 {
     INSTANCE;
     private final String environment;
 
-    private AppConfig2() {
+    AppConfig2() {
         environment = "qa";
     }
 
