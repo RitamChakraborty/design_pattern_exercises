@@ -1,4 +1,4 @@
-package _1_Creaitonal._1_Singleton.Problem_1;
+package _1_Creaitonal._1_Singleton;
 
 public class Main {
     static void main() {
