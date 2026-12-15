@@ -1,4 +1,4 @@
-package _1_Creaitonal._2_Factory;
+package _1_Creational._2_Factory;
 
 interface NotificationService {
     String sendMessage(String message);

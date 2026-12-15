@@ -1,4 +1,4 @@
-package _1_Creaitonal._4_Builder;
+package _1_Creational._4_Builder;
 
 import java.util.StringJoiner;
 

@@ -1,4 +1,4 @@
-package _1_Creaitonal._3_Abstract_Factory;
+package _1_Creational._3_Abstract_Factory;
 
 interface Component {
     String draw();
