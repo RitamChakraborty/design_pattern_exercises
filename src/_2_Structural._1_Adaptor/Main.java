@@ -10,10 +10,16 @@ class LegacyGateway {
     }
 }
 
-class LegacyGatewayAdapter extends LegacyGateway implements PaymentProcessor {
+class LegacyGatewayAdapter implements PaymentProcessor {
+    private final LegacyGateway legacyGateway;
+
+    LegacyGatewayAdapter(LegacyGateway legacyGateway) {
+        this.legacyGateway = legacyGateway;
+    }
+
     @Override
     public void pay(double amount) {
-        super.makePayment((int) Math.round(amount * 100));
+        legacyGateway.makePayment((int) Math.round(amount * 100));
     }
 }
 
@@ -33,7 +39,8 @@ class CreditCardPaymentApp {
 
 public class Main {
     static void main() {
-        LegacyGatewayAdapter legacyGatewayAdapter = new LegacyGatewayAdapter();
+        LegacyGateway legacyGateway = new LegacyGateway();
+        LegacyGatewayAdapter legacyGatewayAdapter = new LegacyGatewayAdapter(legacyGateway);
         CreditCardPaymentApp creditCardPaymentApp = new CreditCardPaymentApp(legacyGatewayAdapter);
         creditCardPaymentApp.payCreditCardBill();
     }
